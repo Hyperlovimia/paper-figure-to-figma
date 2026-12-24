@@ -14,7 +14,7 @@ Use the supplied image and optional permitted source, the same content/appearanc
 
 ## Execute and review
 
-Run `python tools/ppt_native.py scene.json output.pptx` (resolve `tools/` under the installed skill's `runtime/` when installed). It creates a fresh local deck, preserves other open files, exports a PowerPoint preview, checks text edit geometry and saves an execution report beside the result. Never stop at code when local execution is available. Use the returned preview path for visual inspection.
+Run `uv run --no-project --with pywin32 python -B "$SKILL_ROOT/tools/ppt_native.py" scene.json output.pptx`. It creates a fresh local deck, preserves other open files, exports a PowerPoint preview, checks text edit geometry and saves an execution report beside the result. Never stop at code when local execution is available. Use the returned preview path for visual inspection.
 
 Compare the actual PowerPoint render against the full reference and enlarged regions. Inspect text fit, curved/rotated labels, arrow endpoints, dash patterns, layering and SVG appearance. Check native text and shape counts, save/reopen behavior, and editing a label without changing its geometry. A successful file write or XML check alone is insufficient. Dense intended groups and rotated text can produce bounding-box overlap warnings; verify the rendered geometry before deciding whether these are defects.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Figure to Figma"
+  short_description: "Rebuild paper figures as editable Figma or PowerPoint artwork"
+  default_prompt: "Use $paper-figure-to-figma to reconstruct the supplied research figure and check the editable result against the reference."

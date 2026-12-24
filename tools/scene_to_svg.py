@@ -153,7 +153,7 @@ def render_scene(scene):
         elif n['type']=='image':
             a=scene['assets'][n['asset']]
             if 'data' not in a:
-                raise ValueError('Unresolved image crop; run tools/prepare_scene.py with --reference first')
+                raise ValueError('Unresolved image crop; run prepare_scene.py with --reference first')
             out.append(f'<image {common} '+attrs(x=x,y=y,width=w,height=h,preserveAspectRatio='none',data_raster_role=n['role'],opacity=n.get('opacity'),href=f'data:{a["mime"]};base64,{a["data"]}')+'/>')
         elif n['type']=='svg':
             sub=ET.fromstring(n['svg'])

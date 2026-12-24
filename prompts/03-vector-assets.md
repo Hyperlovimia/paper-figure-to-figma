@@ -17,17 +17,17 @@ Prefer official repositories with anonymous SVG downloads and explicit asset lic
 
 ## Bundled icons and provided SVGs
 
-The runtime includes a small offline catalog with source URLs, pinned revisions, hashes and original licenses. Search by meaning; inspect candidates before inserting them:
+The offline catalog at `$SKILL_ROOT/assets/icons/catalog.json` lists icons with source URLs, pinned revisions, hashes and original licenses. Search by meaning; inspect candidates before inserting them:
 
 ```text
-python tools/icon_assets.py search frozen
-python tools/icon_assets.py prepare --icon lucide:snowflake --color "#347baa" --output local-outputs/frozen.svg
-python tools/icon_assets.py prepare --icon fluent:fire --output local-outputs/fire.svg
-python tools/icon_assets.py prepare --icon noto:snowflake --output local-outputs/colored-snowflake.svg
-python tools/icon_assets.py prepare --svg local-inputs/object.svg --source SOURCE_URL --license LICENSE_NAME --output local-outputs/object.svg
+uv run --no-project python -B "$SKILL_ROOT/tools/icon_assets.py" search frozen
+uv run --no-project python -B "$SKILL_ROOT/tools/icon_assets.py" prepare --icon lucide:snowflake --color "#347baa" --output local-outputs/frozen.svg
+uv run --no-project python -B "$SKILL_ROOT/tools/icon_assets.py" prepare --icon fluent:fire --output local-outputs/fire.svg
+uv run --no-project python -B "$SKILL_ROOT/tools/icon_assets.py" prepare --icon noto:snowflake --output local-outputs/colored-snowflake.svg
+uv run --no-project python -B "$SKILL_ROOT/tools/icon_assets.py" prepare --svg local-inputs/object.svg --source SOURCE_URL --license LICENSE_NAME --output local-outputs/object.svg
 ```
 
-Resolve these tool paths relative to the repository root, or `runtime/` beside an installed SKILL.md. Run from the working project, writing all outputs there. `--online` can retrieve an additional named icon from a catalog provider's pinned official repository; it requires network access. A failed lookup should lead to another suitable source, a supplied SVG or local tracing, rather than repeated identical retries. No model API key or Figma community-plugin installation is required for this path.
+`--online` can retrieve an additional named icon from a catalog provider's pinned official repository; it requires network access. A failed lookup should lead to another suitable source, a supplied SVG or local tracing, rather than repeated identical retries. No model API key or Figma community-plugin installation is required for this path.
 
 Bundled colored samples include Fluent and Noto snowflakes/flames. These are candidates for visual matching, not default replacements for every Frozen/Trainable label. Additional Fluent/Noto assets use the official source links above and `--svg`; automatic named-provider lookup currently covers the providers listed in the catalog's `providers` section.
 
@@ -35,10 +35,10 @@ The preparer resolves `currentColor`, converts supported inline presentation sty
 
 ## Complex local tracing
 
-Use the current reference, with a crop enclosing the complete object. Keep text and unrelated arrows outside the crop. Pillow and VTracer are optional task-environment dependencies; do not install them globally without authorization.
+Use the current reference, with a crop enclosing the complete object. Keep text and unrelated arrows outside the crop. Use Pillow and VTracer for local tracing.
 
 ```text
-python tools/trace_icon.py local-inputs/reference.png local-outputs/object.svg --crop LEFT TOP RIGHT BOTTOM
+uv run --no-project --with pillow --with vtracer==0.6.15 python -B "$SKILL_ROOT/tools/trace_icon.py" local-inputs/reference.png local-outputs/object.svg --crop LEFT TOP RIGHT BOTTOM
 ```
 
 Adjust `--scale`, `--filter-speckle`, `--color-precision`, `--layer-difference` and `--path-precision` only in response to observed defects. `--remove-flat-background` may remove a uniform traced backing; check that it does not remove intentional object fill. Inspect holes, thin details, residual background, edge halos and joined shapes. Use continuous geometry for smooth regions and split semantic parts when they need independent edits. Tracing never justifies baked-in label text or embedding the crop as an image.

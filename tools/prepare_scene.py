@@ -22,7 +22,7 @@ def prepare(scene, output_dir, reference=None, replacements=None):
             try:
                 from PIL import Image
             except ImportError as error:
-                raise ValueError('Resolving crops requires Pillow: python -m pip install Pillow') from error
+                raise ValueError('Resolving crops requires Pillow. Run with uv run --no-project --with pillow python -B or use an environment with Pillow.') from error
             if key in replacements:
                 image = Image.open(replacements[key]).convert('RGB')
             else:
