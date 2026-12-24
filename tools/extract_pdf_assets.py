@@ -2,20 +2,29 @@
 from pathlib import Path
 import argparse
 import hashlib
+from importlib.util import find_spec
 import io
 import json
 
 
+def load_pymupdf():
+    if find_spec('pymupdf') is not None:
+        import pymupdf
+    else:
+        import fitz as pymupdf  # Older PyMuPDF releases
+    return pymupdf
+
+
 def extract(pdf, output, page_number, source_url=None):
     try:
-        import fitz
+        pymupdf = load_pymupdf()
         from PIL import Image
     except ImportError as error:
         raise RuntimeError('PDF asset extraction needs PyMuPDF and Pillow in the task environment') from error
     pdf, output = Path(pdf), Path(output)
     if output.exists():
         raise FileExistsError('Choose a new extraction directory; existing assets are retained')
-    with fitz.open(pdf) as doc:
+    with pymupdf.open(pdf) as doc:
         if doc.needs_pass:
             raise ValueError('Supply an accessible PDF; this helper does not unlock documents')
         if not isinstance(page_number, int) or not 1 <= page_number <= len(doc):
